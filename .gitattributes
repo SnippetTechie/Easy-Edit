@@ -1,0 +1,10 @@
+# Scripts must keep LF endings or they will not run on macOS and Linux.
+* text=auto eol=lf
+
+*.wav binary
+*.mp4 binary
+*.png binary
+*.jpg binary
+*.webp binary
+*.ttf binary
+*.woff2 binary
