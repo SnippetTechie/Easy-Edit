@@ -10,7 +10,7 @@ Each video came from the prompt beside it. Click a preview to watch it in full.
 
 ### Museum poster reel
 
-<a href="result/vid1.mp4"><img align="left" src="result/vid1.webp" width="240" alt="A reel of museum-style posters: a gold magnet, a gold telephone, an hourglass, a framed bust and a waving dollar bill, each with one line about putting your phone down"></a>
+<a href="https://cdn.jsdelivr.net/gh/SnippetTechie/Easy-Edit@main/result/vid1.mp4"><img align="left" src="result/vid1.webp" width="240" alt="A reel of museum-style posters: a gold magnet, a gold telephone, an hourglass, a framed bust and a waving dollar bill, each with one line about putting your phone down"></a>
 
 **Prompt**
 
@@ -30,13 +30,13 @@ that come with the style.
    real currency.
 ```
 
-<a href="result/vid1.mp4"><img src="assets/watch.svg" height="40" alt="Watch with sound"></a>
+<a href="https://cdn.jsdelivr.net/gh/SnippetTechie/Easy-Edit@main/result/vid1.mp4"><img src="assets/watch.svg" height="40" alt="Watch with sound"></a>
 
 <br clear="all">
 
 ### Paper cutout explainer
 
-<a href="result/vid2.mp4"><img align="left" src="result/vid2.webp" width="240" alt="A paper cutout film: a clock tower on torn paper, a film editor in front of a wall of film strips, a skyscraper in the clouds, a newspaper and an old television"></a>
+<a href="https://cdn.jsdelivr.net/gh/SnippetTechie/Easy-Edit@main/result/vid2.mp4"><img align="left" src="result/vid2.webp" width="240" alt="A paper cutout film: a clock tower on torn paper, a film editor in front of a wall of film strips, a skyscraper in the clouds, a newspaper and an old television"></a>
 
 **Prompt**
 
@@ -56,7 +56,7 @@ TV came, and they said "Cinema is dead."
 But look at the seats. We still come back for more.
 ```
 
-<a href="result/vid2.mp4"><img src="assets/watch.svg" height="40" alt="Watch with sound"></a>
+<a href="https://cdn.jsdelivr.net/gh/SnippetTechie/Easy-Edit@main/result/vid2.mp4"><img src="assets/watch.svg" height="40" alt="Watch with sound"></a>
 
 <br clear="all"><br>
 
