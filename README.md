@@ -1,83 +1,187 @@
-# Easy Edit
+<p align="center"><img src="assets/banner.webp" width="100%" alt="Easy Edit: type one prompt, get a finished video"></p>
 
-**Edit videos by describing them.** Easy Edit is a set of 34 skills for [Claude Code](https://claude.com/claude-code): 32 video styles and 2 shared helpers. Give it a clip or a script, name a style, and it handles the edit through to a rendered file.
+Easy Edit adds a `/easy-edit` command to [Claude Code](https://claude.com/claude-code). Tell it what you want and it writes the scenes, animates them, adds music and sound, and renders an MP4. There are 32 styles for reels, podcast clips, faceless explainers, product demos and YouTube videos.
+
+<p align="center"><a href="#made-with-one-prompt"><b>Examples</b></a> &nbsp;•&nbsp; <a href="#install"><b>Install</b></a> &nbsp;•&nbsp; <a href="#add-a-voiceover-with-elevenlabs"><b>Voiceover</b></a> &nbsp;•&nbsp; <a href="#all-32-styles"><b>All 32 styles</b></a> &nbsp;•&nbsp; <a href="#if-something-goes-wrong"><b>Help</b></a></p>
+
+## Made with one prompt
+
+Each video came from the prompt beside it. Click a preview to watch it in full.
+
+### Museum poster reel
+
+<a href="result/vid1.mp4"><img align="left" src="result/vid1.webp" width="240" alt="A reel of museum-style posters: a gold magnet, a gold telephone, an hourglass, a framed bust and a waving dollar bill, each with one line about putting your phone down"></a>
+
+**Prompt**
 
 ```text
-Edit ~/Movies/clip.mp4 in the giant-text-behind-head style
+/easy-edit Make a museum-poster-reel about putting
+your phone down. No voice, just music. Hold every
+poster long enough to read. Use the gold objects
+that come with the style.
+
+1. Your phone pulls you in.
+2. It used to just ring when somebody
+   really needed you.
+3. Every scroll steals time you won't get back.
+4. So be the one who hangs up
+5. and spend that hour on your life,
+6. because your attention is the only
+   real currency.
 ```
 
-The styles cover vertical reels, podcast clips, faceless explainers and full YouTube edits. Graphics are built in code and rendered with [HyperFrames](https://www.npmjs.com/package/hyperframes) and ffmpeg, so you can change a word, a colour or a scene and render again.
+<a href="result/vid1.mp4"><img src="assets/watch.svg" height="40" alt="Watch with sound"></a>
 
-## Quick start
+<br clear="all">
+
+### Paper cutout explainer
+
+<a href="result/vid2.mp4"><img align="left" src="result/vid2.webp" width="240" alt="A paper cutout film: a clock tower on torn paper, a film editor in front of a wall of film strips, a skyscraper in the clouds, a newspaper and an old television"></a>
+
+**Prompt**
+
+```text
+/easy-edit Make a paper-cutout-explainer about how
+films were edited before computers. No voice, just
+music. Use the cutouts that come with the style, but
+put a wall of old film strips behind the editor
+instead of the green backdrop.
+
+Every film was once cut by hand, with a blade
+and tape. The editors used scissors. Every bad take
+got cut out and dropped, and the good ones spun
+on a reel.
+Then stories began to climb, from street to sky.
+TV came, and they said "Cinema is dead."
+But look at the seats. We still come back for more.
+```
+
+<a href="result/vid2.mp4"><img src="assets/watch.svg" height="40" alt="Watch with sound"></a>
+
+<br clear="all"><br>
+
+Both prompts work without a camera, an API key or a paid image tool. A ready-timed project for each one is included, so your video should look very close to these, with small differences in timing and detail.
+
+## Install
+
+You need [Claude Code](https://claude.com/claude-code), [Node 22 or newer](https://nodejs.org), `ffmpeg`, and either [`uv`](https://docs.astral.sh/uv/) or Python 3.10 to 3.12.
+
+**1. Install the tools**
+
+| System | Command |
+|---|---|
+| Mac | `xcode-select --install`, then `brew install ffmpeg node uv` |
+| Windows | `winget install Git.Git Gyan.FFmpeg OpenJS.NodeJS.LTS astral-sh.uv` |
+| Linux | Install `git`, `ffmpeg`, Node 22 and `uv` with your package manager |
+
+**2. Install Easy Edit.** On Windows, run this in **Git Bash**, not PowerShell.
 
 ```bash
 git clone https://github.com/SnippetTechie/Easy-Edit.git
 cd Easy-Edit
-./install.sh
+bash install.sh
 ```
 
-Then start Claude Code and ask for a video. Projects are saved in `~/reels`.
+**3. Restart Claude Code**, then type `/easy-edit` followed by what you want.
 
-| Command | What it does |
+> [!TIP]
+> **Prefer not to use a terminal?** Paste this into Claude Code: *Clone https://github.com/SnippetTechie/Easy-Edit, run its install.sh with bash, and tell me if anything is missing.*
+
+## What happens after you press Enter
+
+1. Claude picks the style you named, or the closest match to your description.
+2. It builds the scenes and checks still frames for mistakes.
+3. It renders the video and opens it for you.
+
+Your video is saved in the `reels` folder in your home folder, under `<project>/final/final.mp4`. A quick preview, when the style has one, is in `<project>/renders/fast.mp4`.
+
+> [!NOTE]
+> Rendering happens on your computer and can take from a few minutes to much longer on an older one. Close heavy apps first.
+
+To change something, just say so: *"make the last poster stay longer"* or *"use blue instead of orange"*.
+
+### Write a prompt that works
+
+- **Name a style** from the list below, or describe the look.
+- **Give the exact words** you want on screen, one line per scene.
+- **Say what you want to hear:** "no voice, just music", or "use my recording at `~/voice.mp3`".
+- **Give the file path** if you're editing your own clip.
+
+```text
+/easy-edit Edit ~/Movies/clip.mp4 in the giant-text-behind-head style
+```
+
+## Add a voiceover with ElevenLabs
+
+This is optional. Everything above works without it. If you want a narrator, connect [ElevenLabs](https://elevenlabs.io) and Claude can make the voice for you.
+
+**1. Connect it.** Run this in your terminal:
+
+```bash
+claude mcp add --transport http --scope user elevenlabs https://api.elevenlabs.io/v1/mcp
+```
+
+**2. Sign in.** Open Claude Code, type `/mcp`, choose `elevenlabs` and sign in through your browser. There is no API key to copy.
+
+**3. Ask for a voice in your prompt:**
+
+```text
+/easy-edit Make a paper-cutout-explainer about how coffee reached Europe.
+Use ElevenLabs for the narration: a warm, calm storyteller, about 25 seconds.
+```
+
+Claude creates the narration, then times every word on screen to it.
+
+If you use the Claude app, you can add the same address under **Settings > Connectors > Add custom connector** instead.
+
+- Each voiceover uses credits from your ElevenLabs account.
+- Already have a recording? Give its path in the prompt and skip ElevenLabs.
+- Check your ElevenLabs plan's terms before using a voice commercially.
+
+## Which styles work on your computer
+
+| System | What works |
 |---|---|
-| `./install.sh` | Installs every style and sets up the tools |
-| `./install.sh glowing-keywords` | Installs one style, plus the helpers it needs |
-| `./install.sh --list` | Lists the style names |
-| `./install.sh --skills-only` | Copies the skills and skips the Python and HyperFrames setup |
+| Mac | Built for all 32 styles |
+| Windows | `museum-poster-reel` and `paper-cutout-explainer` have been rendered. Other faceless styles are untested. |
+| Linux | Several faceless styles list support, but it is untested |
 
-Run it again after a `git pull` to update. It won't overwrite a skill of the same name that came from somewhere else.
+Styles that show **you on camera** cut you out of the background with Apple Vision, so most of them need a Mac.
 
-## Requirements
+## All 32 styles
 
-- Claude Code
-- macOS for the full set. Styles that cut the speaker out of the background use Apple Vision.
-- Node 22 or newer, and `ffmpeg`
-- Python 3.10 to 3.12, or [`uv`](https://docs.astral.sh/uv/)
-- Xcode command line tools: `xcode-select --install`
-- Google Chrome, for some styles
+Click a group to open it.
 
-**On Linux**, these styles list support: `clean-grey-explainer`, `dreamy-landscape-explainer`, `faceless-broll-reel`, `museum-poster-reel`, `podcast-clip-styles` and `product-launch-promo`.
-
-**On Windows**, the installer and styles are not supported natively.
-
-Each skill's `SKILL.md` lists its exact needs.
-
-## Starter reels
-
-Example reels, each with the prompt that made it, are coming soon. Until then, try one of these:
-
-```text
-Turn ~/Movies/tools.mp4 into a reel with a numbered list above my head
-```
-
-```text
-Find the best moments in ~/Movies/podcast.mp4 and make vertical clips with captions
-```
-
-```text
-Make a clean faceless explainer about how password managers work
-```
-
-```text
-Edit my YouTube video ~/Movies/raw.mp4 and cut away to each website when I mention it
-```
-
-You can name a style or describe the look you want.
-
-## The styles
-
-### On camera, vertical (9:16)
+<details open>
+<summary><b>Faceless: start from an idea</b> (9 styles)</summary>
 
 | Style | What you get |
 |---|---|
-| [`big-word-app-cards`](skills/big-word-app-cards) | One huge word at a time above the head, with app cards and logos popping in |
-| [`black-stage-pop-out`](skills/black-stage-pop-out) | Graphics on a black stage, with your head breaking out of a window below |
+| [`museum-poster-reel`](skills/museum-poster-reel) | Museum posters with gold objects coming to life |
+| [`paper-cutout-explainer`](skills/paper-cutout-explainer) | A handmade paper stop-motion explainer |
+| [`clean-grey-explainer`](skills/clean-grey-explainer) | A clean explainer on light grey with floating cards and logos |
+| [`dreamy-landscape-explainer`](skills/dreamy-landscape-explainer) | How-to steps on glass cards over storybook landscapes |
+| [`faceless-broll-reel`](skills/faceless-broll-reel) | A listicle or a desk of screens over quiet b-roll |
+| [`feature-news-reel`](skills/feature-news-reel) | A researched explainer about a new feature or launch |
+| [`narrated-motion-graphics`](skills/narrated-motion-graphics) | A script turned into motion graphics timed to the voice |
+| [`product-launch-promo`](skills/product-launch-promo) | A promo with big headlines and product screens that build themselves |
+| [`saas-product-demo`](skills/saas-product-demo) | A teaser, demo or ad made from your app's real interface |
+
+</details>
+
+<details>
+<summary><b>On camera: vertical reels</b> (16 styles)</summary>
+
+| Style | What you get |
+|---|---|
+| [`big-word-app-cards`](skills/big-word-app-cards) | One huge word at a time above the head, with app cards and logos |
+| [`black-stage-pop-out`](skills/black-stage-pop-out) | Graphics on a black stage, with your head breaking out of a window |
 | [`chrome-serif-text`](skills/chrome-serif-text) | Large chrome italic words on the wall behind you |
 | [`dark-spotlight-text`](skills/dark-spotlight-text) | A dark room, one top light and bold words behind your hair |
 | [`demo-board-shorts`](skills/demo-board-shorts) | Recreated app demos on a white board above you |
 | [`giant-text-behind-head`](skills/giant-text-behind-head) | A fast reel with a giant headline stacked behind your head |
 | [`glass-ui-graphics`](skills/glass-ui-graphics) | Glass objects and colour worlds, half speaker and half graphics |
-| [`glowing-keywords`](skills/glowing-keywords) | Glowing keywords and light trails on what looks like one uncut shot |
+| [`glowing-keywords`](skills/glowing-keywords) | Glowing keywords and light trails on what looks like one shot |
 | [`gradient-backdrop-explainer`](skills/gradient-backdrop-explainer) | A dark gradient behind you that opens out into app screens |
 | [`long-video-to-reels`](skills/long-video-to-reels) | The best moments of a long video, cut into captioned reels |
 | [`numbered-list-overlay`](skills/numbered-list-overlay) | A numbered list above your head that fills in as you talk |
@@ -87,27 +191,19 @@ You can name a style or describe the look you want.
 | [`stacked-word-captions`](skills/stacked-word-captions) | Plain white captions, one word at a time or stacked |
 | [`video-on-top-reaction`](skills/video-on-top-reaction) | Real clips on top while you explain them below |
 
-### Podcast clips
+</details>
+
+<details>
+<summary><b>Podcasts</b> (1 style)</summary>
 
 | Style | What you get |
 |---|---|
-| [`podcast-clip-styles`](skills/podcast-clip-styles) | A short designed film from a podcast or interview, 16:9 or 9:16 |
+| [`podcast-clip-styles`](skills/podcast-clip-styles) | A short designed film from a podcast or interview |
 
-### Faceless
+</details>
 
-| Style | What you get |
-|---|---|
-| [`clean-grey-explainer`](skills/clean-grey-explainer) | A clean explainer on light grey with floating cards and logos |
-| [`dreamy-landscape-explainer`](skills/dreamy-landscape-explainer) | How-to steps on glass cards over storybook landscapes |
-| [`faceless-broll-reel`](skills/faceless-broll-reel) | A listicle or a desk of screens over quiet b-roll |
-| [`feature-news-reel`](skills/feature-news-reel) | A researched explainer about a new feature or launch |
-| [`museum-poster-reel`](skills/museum-poster-reel) | Museum posters with gold objects coming to life |
-| [`narrated-motion-graphics`](skills/narrated-motion-graphics) | A script turned into motion graphics timed to the voice |
-| [`paper-cutout-explainer`](skills/paper-cutout-explainer) | A handmade paper stop-motion explainer |
-| [`product-launch-promo`](skills/product-launch-promo) | A promo with big headlines and product screens that build themselves |
-| [`saas-product-demo`](skills/saas-product-demo) | A teaser, demo or ad made from your app's real interface |
-
-### YouTube, wide (16:9)
+<details>
+<summary><b>YouTube: wide</b> (6 styles)</summary>
 
 | Style | What you get |
 |---|---|
@@ -118,32 +214,28 @@ You can name a style or describe the look you want.
 | [`youtube-simple-cuts`](skills/youtube-simple-cuts) | Tight cuts with a raw feel, plus subtitles and chapters |
 | [`youtube-split-captions`](skills/youtube-split-captions) | A course look with key phrases on both sides of your face |
 
-### Helpers
+</details>
 
-| Skill | What it does |
+Three more skills support these: [`easy-edit`](skills/easy-edit) is the command itself, [`motion-toolkit`](skills/motion-toolkit) handles animation, and [`reels-shared`](skills/reels-shared) handles word timing, sound and music.
+
+## If something goes wrong
+
+| Problem | Try this |
 |---|---|
-| [`motion-toolkit`](skills/motion-toolkit) | Springs, camera moves, text animation and shader looks used by other styles |
-| [`reels-shared`](skills/reels-shared) | Word timings, speaker cutouts, safe-area checks, sounds, music and film burns |
+| `/easy-edit` doesn't appear | Restart Claude Code. If it's still missing, run `bash install.sh` again and read the last lines. |
+| "Missing ffmpeg" or "missing node" | Install it with the command shown, open a **new** terminal, and run the installer again. |
+| The installer skipped a style | You already have a skill with that name from somewhere else. Move it out of `~/.claude/skills`, then run the installer again. |
+| Rendering is slow or stops | Close other apps and ask for the fast preview first. HyperFrames warns when free memory is low. |
+| You can't find the video | Ask Claude: "open the finished video". |
 
-## Optional API keys
+- **Update:** run `git pull`, then `bash install.sh` again.
+- **Install only some styles:** `bash install.sh museum-poster-reel paper-cutout-explainer`
+- **List the styles:** `bash install.sh --list`
 
-Some optional features use an outside service. Set only the keys you need, and keep them out of the repo.
+<sub>**Credits:** the styles, artwork, sounds and music come from [reels-edit](https://github.com/ryansimmpson/reels-edit) under MIT licence.</sub>
 
-| Variable | Used for |
-|---|---|
-| `GEMINI_API_KEY` or `OPENAI_API_KEY` | Making pictures with an image model |
-| `ELEVENLABS_API_KEY` | Making a voiceover in `clean-grey-explainer` and `product-launch-promo` |
-| `GIPHY_API_KEY` | Fetching GIFs in `long-video-to-reels` |
+## Extras
 
-## What's in the repo
+Some styles can create new pictures or fetch GIFs with your own `GEMINI_API_KEY`, `OPENAI_API_KEY` or `GIPHY_API_KEY`. None of these are needed for the examples above. Never commit a key to a repo.
 
-```text
-install.sh         installs the skills and their tools
-skills.json        style groups, and which helpers each style needs
-requirements.txt   Python packages
-skills/<name>/     one folder per skill; start with its SKILL.md
-```
-
-## Third-party material
-
-Fonts and adapted code keep their own licences, stored beside them in each skill. Product logos belong to their owners. Use footage, music and clips only when you have the right to.
+Fonts and adapted code keep their own licences, stored inside each skill. Product logos belong to their owners. Only use footage, music and clips you have the right to use.
