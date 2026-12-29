@@ -11,8 +11,8 @@ example about returning phone calls.
 
 ## Needs
 
-- macOS or Linux, `ffmpeg`, Node (for `npx`), and the Python environment from this repo's `install.sh`:
-  `PY=~/.cache/reels-edit/venv/bin/python`
+- macOS, Linux or Windows (Git Bash), `ffmpeg`, Node (for `npx`), and the Python environment from this repo's `install.sh`:
+  `PY=~/.cache/easy-edit/venv/bin/python`
 - The `reels-shared` skill next to this one (sounds, music beds, speech to text). `install.sh` installs it.
 - A narration: a file you recorded, or any text-to-speech you have the rights to use. Optional for a first look.
 
@@ -21,7 +21,7 @@ example about returning phone calls.
 Run from this skill's folder. Projects go to `$REELS_HOME/<name>` (default `~/reels/<name>`).
 
 ```
-PY=~/.cache/reels-edit/venv/bin/python
+PY=~/.cache/easy-edit/venv/bin/python
 $PY tools/make.py new my-poster                              # silent, with the example's own times
 $PY tools/make.py new my-poster --narration voice.wav        # or timed to your narration
 cd ~/reels/my-poster
@@ -40,12 +40,16 @@ npx --yes hyperframes@0.10.41 check
 5. **Look at the stills.** Then render from this skill's folder and look at the sheets:
 
 ```
+tools/render.sh my-poster --fast   # 30 fps, no motion blur -> renders/fast.mp4, for a first look
 tools/render.sh my-poster          # a 120 fps master blended to 30 fps, -14 LUFS -> final/final.mp4
 $PY tools/sheets.py my-poster      # qa/sheet_full.jpg, a strip over every change, full-size hold frames
 ```
 
 The render takes one to several minutes. Music: `--music calm|steady|warm-pulse|upbeat`, a file of your own, or `none`, on both
 `new` and `build`. The bed sits 12 LU under the voice.
+
+**Worked example:** `examples/phone-down/` (24.6 s, music only, timed for reading). Copy its `index.html` and `times.json` over a new
+project's, then `make.py build`.
 
 ## The six posters
 
