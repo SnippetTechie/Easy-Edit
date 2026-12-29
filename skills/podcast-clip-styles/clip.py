@@ -32,7 +32,7 @@ import json, os, re, sys, shutil, subprocess, pathlib, math, html as htmllib
 REPO = pathlib.Path(__file__).resolve().parent
 HOME = pathlib.Path(os.environ.get("REELS_HOME", os.path.expanduser("~/reels")))
 SHARED = next((p for p in (REPO.parent / "reels-shared", pathlib.Path.home() / ".claude" / "skills" / "reels-shared") if p.exists()), REPO.parent / "reels-shared")
-CACHE = pathlib.Path.home() / ".cache" / "reels-edit"
+CACHE = pathlib.Path.home() / ".cache" / "easy-edit"
 VENV = CACHE / "venv" / "bin" / "python"
 if VENV.exists() and pathlib.Path(sys.prefix).resolve() != VENV.parent.parent.resolve() and not os.environ.get("CLIP_NO_REEXEC"):
     os.environ["CLIP_NO_REEXEC"] = "1"; os.execv(str(VENV), [str(VENV), __file__] + sys.argv[1:])

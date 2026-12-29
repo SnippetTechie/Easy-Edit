@@ -13,7 +13,7 @@ Shell variables used below:
 ```bash
 K=~/.claude/skills/long-video-to-reels/scripts
 SH=~/.claude/skills/reels-shared/tools
-PY=~/.cache/reels-edit/venv/bin/python        # for the shared tools (phoneview, transcribe, cutout)
+PY=~/.cache/easy-edit/venv/bin/python        # for the shared tools (phoneview, transcribe, cutout)
 RH="${REELS_HOME:-$HOME/reels}"; T="$RH/_tools"
 HF() { npx --yes hyperframes@0.10.41 "$@"; }
 WORK="$RH/my-video"                           # one folder per long video

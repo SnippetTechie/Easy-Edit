@@ -655,7 +655,7 @@ class PaperReel(Reel):
         """(t, screen y of the top of the head in split) for every frame of the head cut-outs (lift masks only)"""
         try: import numpy as np
         except ImportError:
-            print("  note: run reel.py with ~/.cache/reels-edit/venv/bin/python to check caption clearance above the head"); return []
+            print("  note: run reel.py with ~/.cache/easy-edit/venv/bin/python to check caption clearance above the head"); return []
         bh = self._base_h()
         _, BYp, _, BHp, _ = self.band
         vh = BHp * self.band_zoom

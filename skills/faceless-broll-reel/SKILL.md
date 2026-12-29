@@ -18,7 +18,7 @@ you can see the result before you change anything.
 ## Needs
 
 - macOS or Linux, `ffmpeg`, Node (for `npx`), and the Python environment from this repo's `install.sh`:
-  `PY=~/.cache/reels-edit/venv/bin/python`
+  `PY=~/.cache/easy-edit/venv/bin/python`
 - The `reels-shared` skill next to this one (music, speech to text). `install.sh` installs it.
 - One b-roll clip you filmed or have the rights to use. Locked off and calm works best: a desk, a window, hands at work.
 - Optional: a narration you recorded, or any text-to-speech you have the rights to use.
@@ -28,7 +28,7 @@ you can see the result before you change anything.
 Run from this skill's folder. Projects go to `$REELS_HOME/<name>` (default `~/reels/<name>`).
 
 ```
-PY=~/.cache/reels-edit/venv/bin/python
+PY=~/.cache/easy-edit/venv/bin/python
 $PY tools/make.py new my-list --broll desk.mp4
 $PY tools/make.py build my-list          # about half a minute -> final/final.mp4
 $PY tools/make.py sheet my-list          # qa/sheet.jpg and qa/cuts.jpg: look at both

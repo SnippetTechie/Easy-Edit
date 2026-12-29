@@ -2,7 +2,7 @@
 
 isolate.swift's output (100% wet) runs a fixed latency behind its input. This measures the lag by cross-correlation, removes
 it, and adds a little of the original underneath (default -24 dB) so pauses keep a faint, natural room instead of dead silence.
-Run it with a Python that has numpy (~/.cache/reels-edit/venv/bin/python).
+Run it with a Python that has numpy (~/.cache/easy-edit/venv/bin/python).
 """
 import os, subprocess, sys
 import numpy as np

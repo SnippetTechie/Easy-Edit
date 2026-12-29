@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
 """cutout: the foreground of one shot as a VP9 webm with alpha, so big words can sit BEHIND it. macOS only (Apple Vision).
 
-    PY=~/.cache/reels-edit/venv/bin/python
+    PY=~/.cache/easy-edit/venv/bin/python
     $PY ~/.claude/skills/reels-shared/tools/cutout.py SRC.mp4 T0 T1 OUT.webm --kind person|ground|both|lift
         [--band 0.36,0.55] [--fps 30000/1001] [--crop X,Y,W,H] [--pick PX,PY] [--jobs 3] [--reuse-mask]
 
-  person  Vision's person segmentation (matte.swift, built once into ~/.cache/reels-edit/bin): the speaker stays
+  person  Vision's person segmentation (matte.swift, built once into ~/.cache/easy-edit/bin): the speaker stays
           opaque, everything else is transparent. Words go behind the head and shoulders.
   lift    Vision's foreground-instance mask (the "lift subject" in Photos): crisp, smooth edges on a hat, hair or ears
           where the person matte bulges and leaves a halo. Needs --crop (it runs on the crop, about 0.45 s a frame,
@@ -25,7 +25,7 @@ import json, os, subprocess, sys
 import numpy as np
 
 FF, FP = os.environ.get("FFMPEG", "ffmpeg"), os.environ.get("FFPROBE", "ffprobe")
-BIN = os.path.expanduser("~/.cache/reels-edit/bin")
+BIN = os.path.expanduser("~/.cache/easy-edit/bin")
 MATTE = f"{BIN}/matte"
 MATTE_SRC = os.path.join(os.path.dirname(os.path.abspath(__file__)), "matte.swift")
 LIFT = f"{BIN}/lift"

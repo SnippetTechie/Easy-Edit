@@ -10,7 +10,7 @@ The film is HTML: the product's own UI rebuilt from its CSS and markup, animated
 **Needs:** macOS (what this was built and tested on), Node (for `npx`), `ffmpeg`, the reels-shared and motion-toolkit skills from this repo, HyperFrames' own skills, and the Python set up by the repo's installer. In every command here and in `references/`:
 
 ```bash
-PY=~/.cache/reels-edit/venv/bin/python
+PY=~/.cache/easy-edit/venv/bin/python
 ```
 
 ## Pick the format

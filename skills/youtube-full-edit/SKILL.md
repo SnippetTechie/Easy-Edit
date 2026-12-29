@@ -14,7 +14,7 @@ youtube-split-captions run on.
 - macOS 26 or later on Apple silicon for the on-device transcriber. On an older macOS, `setup.sh` installs a faster-whisper
   wrapper under the same name. Vision, Core Image and AVFoundation do the rest, so this does not run on Windows or Linux.
 - Xcode command line tools (`swiftc`), Node 22 or later, `ffmpeg` and `ffprobe` on PATH, and the Python environment from this repo's
-  `install.sh` (`~/.cache/reels-edit/venv`).
+  `install.sh` (`~/.cache/easy-edit/venv`).
 - HyperFrames (run through `npx`, pinned to 0.10.41) and its own skills, which hold the composition rules.
 - From this repo: `motion-toolkit` and `reels-shared`. The flow style also uses `demo-board-shorts` (recreated app windows)
   and `long-video-to-reels` (its cutter and renderer).

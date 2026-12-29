@@ -21,7 +21,7 @@ from concurrent.futures import ThreadPoolExecutor
 SK = os.path.dirname(os.path.dirname(os.path.realpath(__file__)))
 F = 1001 / 30000
 HFV = "0.10.41"
-BIN = os.path.expanduser("~/.cache/reels-edit/bin/giant-text")
+BIN = os.path.expanduser("~/.cache/easy-edit/bin/giant-text")
 LOCK = ["lockf", "-k", "/private/tmp/reels-render.lock"]            # one heavy job at a time on this Mac
 CODE = ["-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709"]
 FACE = r'''import Vision

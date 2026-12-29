@@ -30,7 +30,7 @@ FFMPEG = shutil.which("ffmpeg") or "ffmpeg"
 FFPROBE = shutil.which("ffprobe") or "ffprobe"
 HYPERFRAMES = ["npx", "--yes", "hyperframes@0.10.41"]
 
-_venv = os.path.expanduser("~/.cache/reels-edit/venv/bin/python")
+_venv = os.path.expanduser("~/.cache/easy-edit/venv/bin/python")
 PYTHON = _venv if os.path.exists(_venv) else sys.executable       # has cv2, numpy, mediapipe, faster-whisper
 
 

@@ -10,7 +10,7 @@ Read `docs/style.md` before writing any scene. `examples/bakery-shorts/` is a fu
 ## Needs
 
 - macOS with ffmpeg, Node 22 or newer and the Xcode command line tools (the cutout uses Apple Vision). `install.sh` from this repo makes the Python environment
-  (`~/.cache/reels-edit/venv`). `REELS_PYTHON` points the tool at another Python.
+  (`~/.cache/easy-edit/venv`). `REELS_PYTHON` points the tool at another Python.
 - HyperFrames 0.10.41, fetched with npx on the first build, and an internet connection at build time (the animation library loads from a CDN).
 - Raw **landscape** footage of someone talking, 4K if possible (3840x2160), with some room above the head and the whole thought in it. Retakes are fine. The clips are only read.
 - Disk space: a render writes about 0.55 GB of temporary frames per second of reel, so about 30 GB for 50 s. It stops before it starts if there is too little.

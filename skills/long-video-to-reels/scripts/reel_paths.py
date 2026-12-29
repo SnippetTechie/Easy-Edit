@@ -8,7 +8,7 @@
   REELS_TOOLS  the compiled Swift tools (default $REELS_HOME/_tools)
   SFX_LIB      the sound effects (default the free kit in reels-shared/kit/sfx), see reference/sound.md
   REELS_BURNS  the film burns (default reels-shared/kit/burns)
-  REELS_PY     the Python with cv2, mediapipe and faster-whisper (default ~/.cache/reels-edit/venv/bin/python)
+  REELS_PY     the Python with cv2, mediapipe and faster-whisper (default ~/.cache/easy-edit/venv/bin/python)
 """
 import json, os, shutil, sys
 
@@ -23,7 +23,7 @@ TOOLS = os.path.expanduser(_e("REELS_TOOLS") or f"{HOME}/_tools")
 SFX = os.path.expanduser(_e("SFX_LIB") or f"{SHARED}/kit/sfx")
 BURNS = os.path.expanduser(_e("REELS_BURNS") or f"{SHARED}/kit/burns")
 MUSIC = f"{SHARED}/kit/music"
-PY = os.path.expanduser(_e("REELS_PY") or "~/.cache/reels-edit/venv/bin/python")
+PY = os.path.expanduser(_e("REELS_PY") or "~/.cache/easy-edit/venv/bin/python")
 if not os.path.exists(PY): PY = sys.executable
 FFMPEG, FFPROBE = (_e("FFMPEG") or shutil.which("ffmpeg") or "ffmpeg"), (_e("FFPROBE") or shutil.which("ffprobe") or "ffprobe")
 

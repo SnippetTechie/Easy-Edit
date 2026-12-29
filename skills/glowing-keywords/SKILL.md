@@ -22,7 +22,7 @@ and the things that break. Also load the `hyperframes` skill for the render cont
 ## Steps
 
 ```bash
-PY=~/.cache/reels-edit/venv/bin/python
+PY=~/.cache/easy-edit/venv/bin/python
 S=~/.claude/skills/glowing-keywords
 ```
 

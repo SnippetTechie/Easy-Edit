@@ -4,7 +4,7 @@ The base steps are long-video-to-reels' (`reference/pipeline.md` there). This pa
 
 ```bash
 K=~/.claude/skills/long-video-to-reels/scripts; F=~/.claude/skills/demo-board-shorts/scripts
-SH=~/.claude/skills/reels-shared/tools; PY=~/.cache/reels-edit/venv/bin/python
+SH=~/.claude/skills/reels-shared/tools; PY=~/.cache/easy-edit/venv/bin/python
 RH="${REELS_HOME:-$HOME/reels}"; T="$RH/_tools"
 HF() { npx --yes hyperframes@0.10.41 "$@"; }
 WORK="$RH/my-clip"; RD="$WORK/reels/01-slug"; P="$RD/video"; mkdir -p "$P"

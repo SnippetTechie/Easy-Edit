@@ -33,7 +33,7 @@ Centre stays x 540: the crop is even on both sides.
 ## How to check
 
 ```bash
-PY=~/.cache/reels-edit/venv/bin/python
+PY=~/.cache/easy-edit/venv/bin/python
 $PY ~/.claude/skills/reels-shared/tools/phoneview.py reel.mp4 --n 8 -o qa/phone.jpg     # or frame PNGs, or --at 1,5,9
 ```
 

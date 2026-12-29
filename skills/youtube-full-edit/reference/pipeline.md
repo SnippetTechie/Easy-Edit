@@ -6,7 +6,7 @@ Built on macOS frameworks (AVFoundation, Core Image, Vision, Speech) and HyperFr
 S=~/.claude/skills/youtube-full-edit/scripts     # this skill
 K=~/.claude/skills/long-video-to-reels/scripts   # the flow style's cutter and renderer
 T=~/reels/_tools                                 # compiled by: bash $S/setup.sh
-PY=~/.cache/reels-edit/venv/bin/python
+PY=~/.cache/easy-edit/venv/bin/python
 HF="npx --yes hyperframes@0.10.41"               # in zsh, run it as: ${=HF} check ...
 SRC=/path/to/recording.mov
 P=~/reels/my-video; W=$P/work; mkdir -p "$W" "$P/gfx" "$P/final"

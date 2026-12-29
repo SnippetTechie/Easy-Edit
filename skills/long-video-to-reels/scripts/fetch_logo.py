@@ -9,7 +9,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from reel_paths import GFX, FFMPEG, FFPROBE, TOOLS, source_info, work_of
 OUT = f"{GFX}/_library/logos"
 os.makedirs(OUT, exist_ok=True)
-UA = {"User-Agent": "reels-edit/1.0 (logo fetch for a local video edit)"}
+UA = {"User-Agent": "easy-edit/1.0 (logo fetch for a local video edit)"}
 
 def get(url):
     with urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=20) as r:

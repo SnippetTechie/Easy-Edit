@@ -48,7 +48,7 @@ side, mirror the slides in `FRAMES` and move `.hk` and `.hkshade` to the left.
 
 ```bash
 S=~/.claude/skills/youtube-hook-intro/scripts; Y=~/.claude/skills/youtube-full-edit/scripts; T=~/reels/_tools
-PY=~/.cache/reels-edit/venv/bin/python
+PY=~/.cache/easy-edit/venv/bin/python
 SRC=/path/to/recording.mov; P=~/reels/my-video; W=$P/work; H=$W/hook; mkdir -p "$H/gfx" "$H/screens" "$P/final"
 export YT_WORK="$W"                                 # the cut tools read this
 ```

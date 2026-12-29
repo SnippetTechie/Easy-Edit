@@ -13,7 +13,7 @@ The **long-video-to-reels** engine does everything else: ingest, picking moments
 
 - **macOS** (the cut-out uses Apple Vision), Node 22+, ffmpeg, and the Xcode command line tools.
 - From this repo: `long-video-to-reels` (run its `scripts/setup.sh` once), `motion-toolkit` and `reels-shared`.
-- The repo's Python: `PY=~/.cache/reels-edit/venv/bin/python` (made by `install.sh`).
+- The repo's Python: `PY=~/.cache/easy-edit/venv/bin/python` (made by `install.sh`).
 - HyperFrames (`npx --yes hyperframes@0.10.41`) and its own skills.
 - Footage with a clear head and shoulders, and some room above the head. 4K is best because the band is a close-up; 1080p works with a lower zoom.
 
@@ -66,7 +66,7 @@ Rules:
 3. **Collect media.** One capture per named site, made with `long-video-to-reels/scripts/capture.mjs` (public pages only; hide pop-ups with `--hide` or `--click`), plus the user's own screen recordings and clips. Get logos with `fetch_logo.py`. Ask before downloading anyone else's video.
 4. **Write `reel.py`.** Copy `scripts/template.py` and declare the shots with `r.layout` first, then the cards. Anchor every time with `r.at("spoken words")`.
    ```bash
-   PY=~/.cache/reels-edit/venv/bin/python
+   PY=~/.cache/easy-edit/venv/bin/python
    RD=~/reels/my-video/reels/01-slug; P=$RD/video; T=~/reels/_tools
    PAPER_NOPOP=1 $PY $RD/reel.py $RD $P                       # quick build without the cut-out; read the pacing line
    $T/render_reel "<source video>" $RD/edl.json $P/base.mp4 $RD

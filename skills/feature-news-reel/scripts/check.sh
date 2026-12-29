@@ -3,7 +3,7 @@
 #   check.sh            syntax-check and run the built composition (a JS error renders an all-black video)
 #   check.sh <render>   also: size/bitrate sanity, loudness, still/empty stretches, stereo phase, an overview sheet
 set -e
-PY=~/.cache/reels-edit/venv/bin/python; [ -x "$PY" ] || PY=python3
+PY=~/.cache/easy-edit/venv/bin/python; [ -x "$PY" ] || PY=python3
 CHK="$(mktemp -d)/film.js"; export CHK
 "$PY" src/build.py >/dev/null
 "$PY" - <<'PY'

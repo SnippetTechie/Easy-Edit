@@ -287,7 +287,7 @@ def cut():
 def matte(vs):
     """pop<V>.webm: head, hat and raised hands with everything else clear. It sits exactly over the plate, so only what leaves the window is ever seen."""
     import numpy as np, cv2
-    exe = os.path.expanduser("~/.cache/reels-edit/bin/black-stage-pmatte"); src = f"{SK}/tools/pmatte.swift"
+    exe = os.path.expanduser("~/.cache/easy-edit/bin/black-stage-pmatte"); src = f"{SK}/tools/pmatte.swift"
     if not os.path.exists(exe) or os.path.getmtime(exe) < os.path.getmtime(src): os.makedirs(os.path.dirname(exe), exist_ok=True); run("swiftc", "-O", src, "-o", exe, stderr=sp.DEVNULL)
     w, h, rows = POP; P = load("cut/plan.json"); rate = f"{round(30000 * P['speed'])}/1001"; mw, mh = 960, round(PH * 960 / PW / 2) * 2; fh = round(PH * w / PW / 2) * 2      # Vision sees the whole plate: a head alone is harder to find
     fall = np.clip((1030 / PW * w * 1.0 + 60 - np.arange(h)) / 60, 0, 1).astype(np.float32)[:, None]          # nothing below the chin leaves the window: no arm in mid air
@@ -368,7 +368,7 @@ def build(vs):
         if not os.path.exists(f"assets/v/pop{v}.webm"): die(f"no cut-out for {v}: run `stage matte` first")
         if "cap" not in p: captops(v); p = load("cut/plan.json")["v"][v]
         at = lambda k, t=0: S[k][0] + (t if t <= 0 else max(0, t - p["head"][k])) / SPD
-        shutil.rmtree(d, ignore_errors=True); os.makedirs(d + "/renders"); run("cp", "-Rc", "assets", d + "/assets")
+        shutil.rmtree(d, ignore_errors=True); os.makedirs(d + "/renders"); run("cp", "-Rc" if sys.platform == "darwin" else "-R", "assets", d + "/assets")
         for o in c["versions"]:
             if o != v:
                 for f in (f"{d}/assets/v/me{o}.mp4", f"{d}/assets/v/pop{o}.webm", f"{d}/assets/audio/voice{o}.wav"):

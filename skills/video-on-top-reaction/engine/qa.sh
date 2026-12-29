@@ -1,6 +1,6 @@
 #!/bin/zsh
 # qa.sh : every check on renders/final.mp4, side by side -> qa/ and qa/_w/qa.txt
-cd "${0:A:h}/.."; PY=~/.cache/reels-edit/venv/bin/python; [[ -x $PY ]] || PY=python3; TR=~/.claude/skills/reels-shared/tools/transcribe.py; T=$(mktemp -d); export HF_HUB_OFFLINE=1
+cd "${0:A:h}/.."; PY=~/.cache/easy-edit/venv/bin/python; [[ -x $PY ]] || PY=python3; TR=~/.claude/skills/reels-shared/tools/transcribe.py; T=$(mktemp -d); export HF_HUB_OFFLINE=1
 $PY build/scan.py final.mp4 | grep "??\|frames" > $T/1 & $PY build/strips.py final.mp4 | tail -1 > $T/2 & $PY build/lock.py final.mp4 > $T/3 & $PY build/capcheck.py > $T/4 &
 (ffmpeg -hide_banner -nostats -i renders/final.mp4 -map 0:a -af ebur128=peak=true:framelog=quiet -f null - 2>&1 | grep -E "I:|Peak:"; ffmpeg -hide_banner -i renders/final.mp4 -vf scale=270:-1,blackdetect=d=0.05:pix_th=0.05,freezedetect=n=0.0005:d=0.25 -an -f null - 2>&1 | grep -E "black_start|freeze_") > $T/5 &
 for c in 0 1; do (ffmpeg -v error -y -i renders/final.mp4 -af "pan=mono|c0=c$c,adelay=700,apad=pad_dur=1,aresample=16000" $T/c$c.wav; $PY $TR $T/c$c.wav -o $T/c$c.json > /dev/null 2>&1) & done

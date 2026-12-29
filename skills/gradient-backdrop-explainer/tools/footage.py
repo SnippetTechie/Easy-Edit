@@ -114,7 +114,7 @@ def matte(c, only=None):
     """head.webm: the head and the mic, everything else clear. Works on the top part of the plate only."""
     cj = json.load(open("work/cut.json")); p = cj["plate"]; w, h, n = p["w"], p["h"], p["frames"]; fx, fy, fw = p["face"]
     y0 = int(max(0, fy - 2.0 * fw) // 2 * 2); y1 = int(min(h, fy + 2.4 * fw) // 2 * 2); HH = y1 - y0     # top of the head to chest
-    exe = os.path.expanduser("~/.cache/reels-edit/bin/gradient-backdrop-pmatte"); src = f"{SK}/tools/pmatte.swift"
+    exe = os.path.expanduser("~/.cache/easy-edit/bin/gradient-backdrop-pmatte"); src = f"{SK}/tools/pmatte.swift"
     if not os.path.exists(exe) or os.path.getmtime(exe) < os.path.getmtime(src): os.makedirs(os.path.dirname(exe), exist_ok=True); sp.run(["swiftc", "-O", src, "-o", exe], check=True, stderr=sp.DEVNULL)
     ff("-i", "assets/v/me.mp4", "-vf", f"crop={w}:{HH}:0:{y0}", "-c:v", "libx264", "-preset", "veryfast", "-crf", 12, "-pix_fmt", "yuv420p", *CODE, "work/top.mp4")
     mw = 960; mh = round(HH * mw / w / 2) * 2                   # the matte model works smaller than this anyway

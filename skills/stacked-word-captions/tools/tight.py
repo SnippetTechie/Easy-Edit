@@ -204,7 +204,7 @@ def broll():
 
 # ---------- cut ----------
 def pmatte():
-    b = os.path.expanduser("~/.cache/reels-edit/bin/stacked-word-pmatte"); s = f"{SK}/tools/pmatte.swift"; os.makedirs(os.path.dirname(b), exist_ok=True)
+    b = os.path.expanduser("~/.cache/easy-edit/bin/stacked-word-pmatte"); s = f"{SK}/tools/pmatte.swift"; os.makedirs(os.path.dirname(b), exist_ok=True)
     if not os.path.exists(b) or os.path.getmtime(b) < os.path.getmtime(s): run("swiftc", "-O", s, "-o", b, stderr=sp.DEVNULL)
     return b
 
@@ -435,7 +435,7 @@ def scale(cams, t):
 
 def build():
     c = cfg(); P = load("cut/plan.json") or die("run `tight cut` first"); G, cams = layout(c, P["shots"]); N = P["n"]; END = round(N * F, 5); S = shots(c); d = "out"
-    shutil.rmtree(d, ignore_errors=True); os.makedirs(d + "/renders"); run("cp", "-Rc", "assets", d + "/assets")
+    shutil.rmtree(d, ignore_errors=True); os.makedirs(d + "/renders"); run("cp", "-Rc" if sys.platform == "darwin" else "-R", "assets", d + "/assets")
     for f in ("hyperframes.json", "meta.json"): shutil.copy(f, d)
     rd = lambda p: open(p, encoding="utf-8").read(); esc = lambda t: t.replace("&", "&amp;").replace("<", "&lt;")
     H = ""

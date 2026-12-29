@@ -26,7 +26,7 @@ Files beside this one:
 | `reference/LIBRARY.md` | curves, springs, timing, treatments and which skill wants what |
 | `scripts/vendor.sh <project>` | copies `ae-motion.js` into `<project>/assets/` |
 | `scripts/test.mjs` | headless checks of the math and seek safety (`node scripts/test.mjs`) |
-| `scripts/hits.py <track>` | onsets, strongest hits, downbeats and energy lifts of a music track (run it with `~/.cache/reels-edit/venv/bin/python`, which has numpy). Feeds `AE.beats(json)` |
+| `scripts/hits.py <track>` | onsets, strongest hits, downbeats and energy lifts of a music track (run it with `~/.cache/easy-edit/venv/bin/python`, which has numpy). Feeds `AE.beats(json)` |
 | `examples/demo-reel/` | the demo: title sequence, UI explainer, transition set (a working reference for every call) |
 | `examples/shader-looks/` | the first 12 shader looks on one 9:16 sheet, keyed reveals included |
 

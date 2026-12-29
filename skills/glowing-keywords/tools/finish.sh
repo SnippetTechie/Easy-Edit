@@ -9,7 +9,7 @@
 # gain_dB lifts or lowers the mix (aim for about -14 LUFS; the limiter holds peaks under -1 dBFS).
 set -e
 P=${1:A}; G=${2:-0}; H=${0:A:h}
-PY=~/.cache/reels-edit/venv/bin/python; [[ -x $PY ]] || PY=python3
+PY=~/.cache/easy-edit/venv/bin/python; [[ -x $PY ]] || PY=python3
 cd "$P"
 mkdir -p qa/final renders
 npx --yes hyperframes@0.10.41 check --json > qa/check.json 2>/dev/null || true

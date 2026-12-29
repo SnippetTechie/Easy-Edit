@@ -19,7 +19,7 @@ Also load the `hyperframes` skill for the render contract (its rules are why the
 - macOS with Xcode's command line tools (`swiftc`). The cutouts use Apple Vision, and `prep.py` builds its helpers once into
   `~/.cache/flower-collage-intro`.
 - `ffmpeg` and `ffprobe`, Node (for `npx --yes hyperframes@0.10.41`).
-- The Python made by this repo's `install.sh`, with numpy and OpenCV: `~/.cache/reels-edit/venv/bin/python`.
+- The Python made by this repo's `install.sh`, with numpy and OpenCV: `~/.cache/easy-edit/venv/bin/python`.
 - The `reels-shared` skill at `~/.claude/skills/reels-shared` (music bed, transcription, phone view).
 
 ## Before you start
@@ -40,7 +40,7 @@ Projects go in `~/reels/<project>` (or under `$REELS_HOME` if you set it).
 
 ```bash
 S=~/.claude/skills/flower-collage-intro
-PY=~/.cache/reels-edit/venv/bin/python
+PY=~/.cache/easy-edit/venv/bin/python
 ```
 
 Tools print what they wrote; each has a docstring with its options.

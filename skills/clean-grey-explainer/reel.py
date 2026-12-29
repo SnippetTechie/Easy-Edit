@@ -31,7 +31,7 @@ STYLE = "clean-grey-explainer"
 ENGINE = REPO / "engine"
 RUNS = pathlib.Path(os.environ.get("REELS_HOME", os.path.expanduser("~/reels"))).expanduser().resolve()
 EXAMPLE = REPO / "examples" / "video-as-code"
-VENV = pathlib.Path("~/.cache/reels-edit/venv/bin/python").expanduser()
+VENV = pathlib.Path("~/.cache/easy-edit/venv/bin/python").expanduser()
 PY = str(VENV) if VENV.exists() else (sys.executable or "python3")
 sys.stdout.reconfigure(line_buffering=True)
 

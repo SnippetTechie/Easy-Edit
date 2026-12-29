@@ -36,7 +36,7 @@ money on a voice or on pictures.
 
 ```bash
 SKILL_DIR=~/.claude/skills/narrated-motion-graphics
-PY=~/.cache/reels-edit/venv/bin/python
+PY=~/.cache/easy-edit/venv/bin/python
 ```
 
 Run everything after step 1 from the project folder.

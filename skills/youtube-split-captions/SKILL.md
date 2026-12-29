@@ -58,7 +58,7 @@ The speaker should sit near the middle of the frame with some space on both side
 
 ```bash
 K=~/.claude/skills/youtube-split-captions; C=~/.claude/skills/youtube-hook-intro/scripts/cuts
-Y=~/.claude/skills/youtube-full-edit/scripts; T=~/reels/_tools; PY=~/.cache/reels-edit/venv/bin/python
+Y=~/.claude/skills/youtube-full-edit/scripts; T=~/reels/_tools; PY=~/.cache/easy-edit/venv/bin/python
 SRC=/path/to/recording.mov; P=~/reels/my-course; W=$P/work; R=$W/intro; mkdir -p "$R" "$P/final"
 export YT_WORK="$W"                                          # the cut tools read this
 ```

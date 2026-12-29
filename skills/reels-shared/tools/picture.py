@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """picture.py: make the pictures a video needs with an image model, using your own API key (Google Gemini or OpenAI).
 
-    PY=~/.cache/reels-edit/venv/bin/python;  P=~/.claude/skills/reels-shared/tools/picture.py
+    PY=~/.cache/easy-edit/venv/bin/python;  P=~/.claude/skills/reels-shared/tools/picture.py
 
     $PY $P check                                         which service is set up (never prints a key)
     $PY $P make "a brass telescope, side view" tele.webp --cutout --rim 10
@@ -17,7 +17,7 @@
   --with    gemini or openai (default: whichever has a key, gemini first).   --model NAME  another model
   --force   replace a file that is already there. Without it the file is kept and nothing is spent
 
-Keys: GEMINI_API_KEY or OPENAI_API_KEY in the environment, or in ~/.config/reels-edit/.env (one KEY=value a line).
+Keys: GEMINI_API_KEY or OPENAI_API_KEY in the environment, or in ~/.config/easy-edit/.env (one KEY=value a line).
 Every picture costs money on that account. `batch` prints the list and stops unless --yes is given.
 
 pictures.json:
@@ -34,7 +34,7 @@ MODELS = {"gemini": "gemini-nano-banana-3", "openai": "gpt-image-2.6-sunburst"}
 KEYS = {"gemini": "GEMINI_API_KEY", "openai": "OPENAI_API_KEY"}
 URLS = {"gemini": os.environ.get("GEMINI_BASE_URL", "https://generativelanguage.googleapis.com").rstrip("/") + "/v1beta/interactions",
         "openai": os.environ.get("OPENAI_BASE_URL", "https://api.openai.com/v1").rstrip("/") + "/images/"}
-ENV = os.path.expanduser("~/.config/reels-edit/.env")
+ENV = os.path.expanduser("~/.config/easy-edit/.env")
 RULES = " No text, letters, numbers, logos or watermarks. No real, recognisable person."
 
 

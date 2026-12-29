@@ -37,7 +37,7 @@ def transcribe(tr):
     """word timings for tr/vo.wav: faster-whisper through the reels-shared skill, else HyperFrames' own recogniser"""
     out = tr / "transcript.json"; out.unlink(missing_ok=True); log = ""
     skills = pathlib.Path(os.environ.get("CLAUDE_SKILLS_DIR", "~/.claude/skills")).expanduser()
-    tool, venv = skills / "reels-shared" / "tools" / "transcribe.py", pathlib.Path("~/.cache/reels-edit/venv/bin/python").expanduser()
+    tool, venv = skills / "reels-shared" / "tools" / "transcribe.py", pathlib.Path("~/.cache/easy-edit/venv/bin/python").expanduser()
     if tool.exists():
         r = subprocess.run([str(venv) if venv.exists() else sys.executable, str(tool), "vo.wav", "-o", "transcript.json"], cwd=tr, capture_output=True, text=True)
         log = r.stderr or r.stdout

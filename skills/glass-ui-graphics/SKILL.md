@@ -38,7 +38,7 @@ Also load the `hyperframes` skill for the render contract (its rules are why the
 ## Steps
 
 ```bash
-PY=~/.cache/reels-edit/venv/bin/python
+PY=~/.cache/easy-edit/venv/bin/python
 S=~/.claude/skills/glass-ui-graphics
 ```
 

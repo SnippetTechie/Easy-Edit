@@ -18,7 +18,7 @@ Read `reference/style.md` before you design a reel.
 ## Needs
 
 - **macOS**, with the Xcode command line tools (`xcode-select --install`), Node 22+, Python 3 and `ffmpeg` on the PATH.
-- The repo's `install.sh` run once. It installs `reels-shared` (sounds, music, film burns, the phone checker) and the Python in `~/.cache/reels-edit/venv`.
+- The repo's `install.sh` run once. It installs `reels-shared` (sounds, music, film burns, the phone checker) and the Python in `~/.cache/easy-edit/venv`.
 - HyperFrames and its own skills. Commands here use `npx --yes hyperframes@0.10.41`.
 - `motion-toolkit` from this repo (inlined into every reel, for custom motion).
 - Once per machine: `bash ~/.claude/skills/long-video-to-reels/scripts/setup.sh`. It builds five small Swift tools into `~/reels/_tools`. On macOS 26 and newer, transcription uses Apple's on-device recognizer. Older versions use faster-whisper.

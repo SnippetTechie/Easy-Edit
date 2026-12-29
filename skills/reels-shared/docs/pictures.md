@@ -9,7 +9,7 @@ Every style can make the pictures it needs. The style's `SKILL.md` says what to 
    the project, and note it in `credits.json`.
 3. **No model at all.** The person's own photos, free stock they have the rights to, or a drawing in SVG. Never stop an edit for a missing key.
 
-To set up a key, the person puts one line in `~/.config/reels-edit/.env`. They add it themselves in a text editor; do not ask for it in chat, print it, or
+To set up a key, the person puts one line in `~/.config/easy-edit/.env`. They add it themselves in a text editor; do not ask for it in chat, print it, or
 put it in a project file.
 
 ```

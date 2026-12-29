@@ -1,12 +1,12 @@
 ---
 name: reels-shared
-description: Shared helpers for the reels-edit video styles, installed with every style. Word timings from a clip (transcribe.py), a phone safe-area check for vertical video (phoneview.py), a person cutout so words can sit behind the speaker (cutout.py), pictures from an image model with your own Gemini or OpenAI key (picture.py), and a free kit of sound effects, music beds and film burns made in code. Use directly when someone only wants word timestamps for a clip, a check of what a phone hides on a Reel, a transparent cutout of a speaker, a picture made with an image model, or the kit files. For a finished edit, use one of the style skills.
+description: Shared helpers for the easy-edit video styles, installed with every style. Word timings from a clip (transcribe.py), a phone safe-area check for vertical video (phoneview.py), a person cutout so words can sit behind the speaker (cutout.py), pictures from an image model with your own Gemini or OpenAI key (picture.py), and a free kit of sound effects, music beds and film burns made in code. Use directly when someone only wants word timestamps for a clip, a check of what a phone hides on a Reel, a transparent cutout of a speaker, a picture made with an image model, or the kit files. For a finished edit, use one of the style skills.
 ---
 
 # Shared helpers
 
 ```bash
-PY=~/.cache/reels-edit/venv/bin/python        # made by install.sh
+PY=~/.cache/easy-edit/venv/bin/python        # made by install.sh
 S=~/.claude/skills/reels-shared
 ```
 

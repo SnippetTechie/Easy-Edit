@@ -26,7 +26,7 @@ before writing a scene. Load the `hyperframes` skill for the render contract.
 ## Steps
 
 ```bash
-PY=~/.cache/reels-edit/venv/bin/python
+PY=~/.cache/easy-edit/venv/bin/python
 S=~/.claude/skills/big-word-app-cards
 G=~/.claude/skills/glass-ui-graphics
 ```

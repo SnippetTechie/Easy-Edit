@@ -10,7 +10,7 @@ White words with a soft grey fall toward the baseline, squeezed together, on foo
 ## Needs
 
 - macOS: Apple Vision cuts out the head, so Xcode's command line tools (`swiftc`) are needed, plus ffmpeg and Node 22 or newer.
-- `install.sh` from this repo makes the Python environment (`~/.cache/reels-edit/venv`); `REELS_PYTHON` points the tool at another one.
+- `install.sh` from this repo makes the Python environment (`~/.cache/easy-edit/venv`); `REELS_PYTHON` points the tool at another one.
 - HyperFrames 0.10.41, fetched with npx on the first build, and an internet connection at build time (the animation library loads from a CDN).
 - One talking clip with clear wall above the head, and b-roll that shows what is being said.
 - Optional: DeepFilterNet at `~/.cache/deepfilternet-venv/bin/deepFilter` to remove room noise. Without it that step is skipped.

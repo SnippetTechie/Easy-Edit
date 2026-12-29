@@ -7,7 +7,7 @@ HERE="$(cd "$(dirname "$0")" && pwd)"
 RH="${REELS_HOME:-$HOME/reels}"
 GFX="${REELS_GFX:-$RH/_graphics}"
 TOOLS="${REELS_TOOLS:-$RH/_tools}"
-PY="${REELS_PY:-$HOME/.cache/reels-edit/venv/bin/python}"
+PY="${REELS_PY:-$HOME/.cache/easy-edit/venv/bin/python}"
 
 need() { command -v "$1" >/dev/null || { echo "missing $1: $2"; exit 1; }; }
 need swiftc "install the Xcode command line tools: xcode-select --install"

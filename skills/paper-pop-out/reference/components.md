@@ -89,6 +89,6 @@ a CSS rule keeps those at 100% of their box so the frame never lags a layout mor
 One window by hand:
 
 ```bash
-PY=~/.cache/reels-edit/venv/bin/python
+PY=~/.cache/easy-edit/venv/bin/python
 $PY ~/.claude/skills/reels-shared/tools/cutout.py "$P/base.mp4" T0 T1 "$P/fg_x.webm" --kind person
 ```

@@ -17,7 +17,7 @@ the clips inside windows, the 60 fps render and the checks.
 ## Needs
 
 - macOS (Linux works too if you install the same tools), Node 22+, `ffmpeg` and `ffprobe` on the PATH, Python 3 with numpy
-  (the repo's installer makes `~/.cache/reels-edit/venv`, which `reel.py` uses when it is there).
+  (the repo's installer makes `~/.cache/easy-edit/venv`, which `reel.py` uses when it is there).
 - The `reels-shared` skill, which comes with this repo: it times the words of the voice and holds the phone check.
 - A connection: GSAP and the fonts load from a CDN, and the first `reel.py voice` downloads the speech model.
 
@@ -142,7 +142,7 @@ Open `work/snap/m0.jpg`, `m1.jpg` ... (7.5 frames a second, one row = 1.6 s) and
 Then the phone check, and look at every tile:
 
 ```bash
-PY=~/.cache/reels-edit/venv/bin/python
+PY=~/.cache/easy-edit/venv/bin/python
 $PY ~/.claude/skills/reels-shared/tools/phoneview.py ~/reels/<name>/final/<name>.mp4 --n 8 -o ~/reels/<name>/phone.jpg
 ```
 

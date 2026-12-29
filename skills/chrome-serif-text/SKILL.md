@@ -27,7 +27,7 @@ file, `plan.json`; the tools build the page, the cutout and the sound. The look 
 ## Steps
 
 ```bash
-PY=~/.cache/reels-edit/venv/bin/python
+PY=~/.cache/easy-edit/venv/bin/python
 S=~/.claude/skills/chrome-serif-text
 ```
 

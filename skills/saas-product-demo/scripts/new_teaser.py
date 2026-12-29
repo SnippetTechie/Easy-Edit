@@ -15,7 +15,7 @@ target = pathlib.Path(args[0]).expanduser()
 if not target.is_absolute() and len(target.parts) == 1:
     target = pathlib.Path(os.environ.get("REELS_HOME", "~/reels")).expanduser() / target
 target = target.resolve()
-venv = pathlib.Path("~/.cache/reels-edit/venv/bin/python").expanduser()
+venv = pathlib.Path("~/.cache/easy-edit/venv/bin/python").expanduser()
 PY = str(venv) if venv.exists() else sys.executable
 name = args[args.index("--name") + 1] if "--name" in args else target.name
 skill = pathlib.Path(__file__).resolve().parent.parent

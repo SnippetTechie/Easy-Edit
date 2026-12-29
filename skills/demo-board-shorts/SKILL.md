@@ -15,7 +15,7 @@ It runs on two other skills, so read them for the parts this one doesn't change:
 
 - **macOS** (the cut-out uses Apple Vision), Node 22+, ffmpeg, and the Xcode command line tools.
 - From this repo: `long-video-to-reels` (run its `scripts/setup.sh` once), `paper-pop-out`, `motion-toolkit` and `reels-shared`.
-- The repo's Python: `PY=~/.cache/reels-edit/venv/bin/python` (made by `install.sh`).
+- The repo's Python: `PY=~/.cache/easy-edit/venv/bin/python` (made by `install.sh`).
 - HyperFrames (`npx --yes hyperframes@0.10.41`) and its own skills.
 - Footage: the speaker to camera, 16:9, retakes are fine. Leave some plain wall above the head for floating mode.
 
@@ -49,7 +49,7 @@ Commands and gotchas for each step are in `reference/pipeline.md`.
 6. **Render** with `-w 3`, `finish.sh`, then `jumpscan.py` on the final. If it shows real screens, run `leakscan.py` too.
 
 ```bash
-PY=~/.cache/reels-edit/venv/bin/python; F=~/.claude/skills/demo-board-shorts/scripts
+PY=~/.cache/easy-edit/venv/bin/python; F=~/.claude/skills/demo-board-shorts/scripts
 WORK=~/reels/my-video; RD=$WORK/reels/01-slug; P=$RD/video
 cp ~/.claude/skills/demo-board-shorts/examples/board_order_page.py $RD/reel.py     # then rewrite every scene
 PAPER_NOPOP=1 $PY $RD/reel.py $RD $P      # quick build, no cut-out: read the "board:" lines

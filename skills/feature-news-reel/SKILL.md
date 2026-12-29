@@ -23,12 +23,12 @@ Read `references/lessons.md` and `references/motion.md` once before starting, an
 - macOS, `ffmpeg`, Node 22 or newer and Google Chrome (set `CHROME` to its path if it lives somewhere unusual).
 - The `motion-toolkit` and `reels-shared` skills next to this one in `~/.claude/skills/`. `build.py` copies
   `motion-toolkit/ae-motion.js` into each project, and the sound effects come from `reels-shared/kit/sfx`.
-- The repo's `install.sh` run once. It sets up the Python in `~/.cache/reels-edit/venv` and speech recognition.
+- The repo's `install.sh` run once. It sets up the Python in `~/.cache/easy-edit/venv` and speech recognition.
 - An internet connection: HyperFrames runs through `npx`, and GSAP loads from a CDN.
 
 ```bash
 SKILL_DIR=~/.claude/skills/feature-news-reel
-PY=~/.cache/reels-edit/venv/bin/python
+PY=~/.cache/easy-edit/venv/bin/python
 ```
 
 Projects go in `$REELS_HOME/<name>` (default `~/reels/<name>`), finished films in its `final/` folder.
