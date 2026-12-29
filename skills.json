@@ -1,6 +1,7 @@
 {
   "always": [
-    "reels-shared"
+    "reels-shared",
+    "easy-edit"
   ],
   "skills": {
     "split-screen-whiteboard": {
