@@ -11,8 +11,8 @@ sway, so nothing is a flat picture.
 
 ## Needs
 
-- macOS (the newspaper and the yellow tag use Bodoni, which macOS has; elsewhere they fall back to Georgia), `ffmpeg`, Node (for
-  `npx`), and the Python environment from this repo's `install.sh`: `PY=~/.cache/reels-edit/venv/bin/python`
+- macOS, Linux or Windows with Git Bash (the newspaper and the yellow tag use Bodoni, which macOS has; elsewhere they fall back to Georgia), `ffmpeg`, Node (for
+  `npx`), and the Python environment from this repo's `install.sh`: `PY=~/.cache/easy-edit/venv/bin/python`
 - The `reels-shared` skill next to this one (sounds, music beds, speech to text). `install.sh` installs it.
 - A narration: a file you recorded, or any text-to-speech you have the rights to use. Optional for a first look.
 
@@ -21,7 +21,7 @@ sway, so nothing is a flat picture.
 Run from this skill's folder. Projects go to `$REELS_HOME/<name>` (default `~/reels/<name>`).
 
 ```
-PY=~/.cache/reels-edit/venv/bin/python
+PY=~/.cache/easy-edit/venv/bin/python
 $PY tools/make.py new my-paper                               # silent, with the example's own times
 $PY tools/make.py new my-paper --narration voice.wav         # or timed to your narration
 cd ~/reels/my-paper
@@ -48,6 +48,9 @@ The full render has 8 times the frames, so it takes a while: approve the fast on
 Run `$PY tools/make.py build my-paper` after any change to `film.json`, `film.css`, `film.js` or a picture. Never edit `index.html`:
 it is written by `make.py`. Music: `--music warm-pulse|calm|steady|upbeat`, a file of your own, or `none`. The bed is looped to length and
 ducks under the voice.
+
+**Worked example:** `examples/film-editing/` (27.4 s, music only, timed for reading, film strips behind the editor). Copy its
+`film.json` over a new project's and `still1.jpg` into `assets/img/`, run `tools/filmstrips.py`, then `make.py build`.
 
 ## The scenes
 
@@ -92,6 +95,9 @@ The TV, laptop and newspaper have things placed on them by measured corners. If 
 (`.scr` in `film.css`), the laptop corners (`H4` in `film.js`) and the headline position (`.hl`). `$PY tools/torn.py ~/reels/my-paper [seed]`
 makes new torn sheets, and measures the TV screen's shape and box.
 
+**A wall of film strips behind the editor** needs no image model: `$PY tools/filmstrips.py ~/reels/my-paper`, then `make.py build my-paper`.
+It draws the strips in code from the film's own cutouts and swaps out the green backdrop. The cut line stays the same.
+
 **The last TV** plays a scene built from the cutouts. To show a clip of your own, put it at `~/reels/my-paper/assets/v/tv.mp4` (at least
 as long as the last scene, about 5 seconds) and build again.
 **The small photo on the board** is `assets/img/still1.jpg`: use a frame of your own scene 1 (540x960).
@@ -121,6 +127,7 @@ template/film.json     the words and their times          tools/make.py      sta
 template/film.js       the motion, one function per scene  tools/cut.py       pictures into cutouts
 template/film.css      the look                            tools/torn.py      torn sheets, sky paper, sun, TV mask
 template/assets/       cutouts, papers, fonts              tools/render.sh    fast and final render
+                                                           tools/filmstrips.py  film strips behind the editor
 licences/              the fonts' licences
 ```
 
